@@ -363,3 +363,23 @@ class TestComparePage:
     def test_needs_two_people(self, mock_scores):
         mock_scores.return_value = [_mock_score(1, "Alice", "alice", 85.0, 1)]
         assert generate_mod.build_compare_page("2026-M09") == ""
+
+
+class TestHeaderMonth:
+    """The header shows the month the table came out, not the month it covers."""
+
+    def test_update_month(self):
+        assert generate_mod.update_month("2026-M11") == "Dec 2026"
+        assert generate_mod.update_month("2026-M12") == "Jan 2027"
+        assert generate_mod.update_month("2026-W13") == ""
+
+    @patch("site_build_generate.get_scores_for_week")
+    def test_header(self, mock_scores):
+        mock_scores.return_value = [_mock_score(1, "Alice", "alice", 85.0, 1)]
+        with patch.dict(generate_mod._PERIOD_CONTEXT):
+            generate_mod.set_period_context("2026-M11", ["2026-M11", "2026-M10"])
+            html = build_ranking_page("2026-M11")
+        header = html[html.index("<header"):html.index("</header>")]
+        assert "Previous months" in header
+        assert ">Dec 2026</div>" in header
+        assert header.count("Nov-2026") == 1

@@ -23,7 +23,7 @@
     <meta name="twitter:title" content="{% block tw_title %}Fame Index{% endblock %}">
     <meta name="twitter:description" content="{% block tw_description %}Monthly fame rankings powered by data.{% endblock %}">
 
-    <link rel="stylesheet" href="/static/css/teletext.css?v=4">
+    <link rel="stylesheet" href="/static/css/teletext.css?v=5">
     {% block schema %}{% endblock %}
     <!-- Google Analytics — replace G-SYYZT2X3TF with your Measurement ID -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-SYYZT2X3TF"></script>
@@ -42,19 +42,19 @@
                degrades to a plain open list — in keeping with the teletext idea. #}
             {% if all_periods %}
             <details class="period-picker">
-                <summary aria-label="Choose a month">{{ current_period|period_label }} &#9662;</summary>
+                <summary>Previous months &#9662;</summary>
                 <ul>
                     {% for p in all_periods %}
                     <li>
-                        <a href="/month/{{ p }}"{% if p == current_period %} class="is-current" aria-current="page"{% endif %}>
-                            {{ p|period_label }}{% if p == current_period %} &#9679;{% endif %}
+                        <a href="/month/{{ p }}">
+                            {{ p|period_label }}
                         </a>
                     </li>
                     {% endfor %}
                 </ul>
             </details>
             {% endif %}
-            <div class="timestamp">{% block timestamp %}{% endblock %}</div>
+            <div class="timestamp" title="Last updated">{{ update_month }}</div>
         </div>
         <p class="site-title"><span class="title-fame">FAME</span> <span class="title-index">INDEX</span></p>
     </header>

@@ -14,8 +14,6 @@
 {% if site_schema %}{{ site_schema|safe }}{% endif %}
 {% endblock %}
 
-{% block timestamp %}{{ week|period_long }}{% endblock %}
-
 {% block content %}
 <h1>{{ page_heading|upper }}</h1>
 {% if lead %}<p class="lead">{{ lead }} <a href="/whos-more-famous">Play Who's More Famous?</a></p>{% endif %}

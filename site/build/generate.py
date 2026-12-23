@@ -111,13 +111,29 @@ PAGE_BLOG_BASE = 400
 
 # Context injected into every template so the quarter picker renders on all
 # pages without threading it through each render() call individually.
-_PERIOD_CONTEXT: dict = {"all_periods": [], "current_period": None}
+_PERIOD_CONTEXT: dict = {"all_periods": [], "update_month": ""}
 
 
 def set_period_context(current: str, all_periods: list[str]) -> None:
     """Set the picker context used by every page in this build."""
-    _PERIOD_CONTEXT["current_period"] = current
+    _PERIOD_CONTEXT["update_month"] = update_month(current)
     _PERIOD_CONTEXT["all_periods"] = all_periods
+
+
+def update_month(period: str) -> str:
+    """
+    Month a period's table came out: '2026-M11' -> 'Dec 2026'.
+
+    Each table covers the month before it comes out. Derived from the period,
+    not today's date, so a late rebuild can't claim a newer update.
+    """
+    match = re.match(r"^(\d{4})-M(\d{2})$", period or "")
+    if not match:
+        return ""
+    year, month = int(match.group(1)), int(match.group(2))
+    if month == 12:
+        year, month = year + 1, 0
+    return f"{_MONTH_NAMES[month][:3]} {year}"
 
 
 def period_folder(period: str) -> str:
@@ -246,7 +262,7 @@ def build_site(week: str) -> None:
         week: ISO week string for the current build.
     """
     # Picker context must be set BEFORE any page renders — every template pulls
-    # all_periods/current_period from the Jinja globals, and pages built before
+    # all_periods/update_month from the Jinja globals, and pages built before
     # this point would silently omit the picker.
     months = sorted([w for w in get_all_scored_weeks() if "-M" in w], reverse=True)
     set_period_context(week, months)

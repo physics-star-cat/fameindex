@@ -82,6 +82,8 @@ body.teletext {
 
 .timestamp {
     color: var(--cyan);
+    margin-left: 0.75rem;
+    white-space: nowrap;
 }
 
 /* Navigation */
@@ -437,11 +439,6 @@ body.teletext .person-profile .history td a:hover {
     outline: none;
 }
 
-.period-picker li a.is-current {
-    color: var(--tt-yellow, #ffff00);
-    font-weight: bold;
-}
-
 @media (max-width: 480px) {
     .period-picker > summary { padding: 0.15rem 0.4rem; font-size: 0.85rem; }
 }
@@ -612,4 +609,12 @@ body.teletext .person-profile .history td a:hover {
 
 .person-compare {
     margin-bottom: 1.5rem;
+}
+
+/* Smallest phones: keep page number, month menu and date on one line. */
+@media (max-width: 360px) {
+    .header-top { font-size: 0.8rem; }
+    .header-top .page-number { font-size: 0.8rem; }
+    .period-picker > summary { font-size: 0.75rem; letter-spacing: 0; }
+    .timestamp { margin-left: 0.4rem; }
 }
