@@ -316,3 +316,25 @@ class TestSitemapMatchesCanonical:
         assert "https://fameindex.net/person/alice" in locs
         assert "https://fameindex.net/blog/2026-M09" in locs
         assert [u for u in locs if u.endswith("/") and u != "https://fameindex.net/"] == []
+
+
+class TestMainHeading:
+    """Each page has exactly one h1, and it names the page's own subject."""
+
+    @staticmethod
+    def _h1s(html):
+        import re
+        return re.findall(r"<h1[^>]*>(.*?)</h1>", html, re.S)
+
+    @patch("site_build_generate.get_person_history")
+    def test_person(self, mock_history):
+        mock_history.return_value = [_mock_score(1, "Alice", "alice", 85.0, 1)]
+        assert self._h1s(build_person_page(1)) == ["Alice"]
+
+    @patch("site_build_generate.get_scores_for_week")
+    def test_rankings(self, mock_scores):
+        mock_scores.return_value = [_mock_score(1, "Alice", "alice", 85.0, 1, category="actor")]
+        mock_scores.return_value[0].person.region = "uk"
+        assert self._h1s(generate_mod.build_category_page("2026-M09", "actor")) == ["MOST FAMOUS ACTORS"]
+        assert self._h1s(generate_mod.build_region_page("2026-M09", "uk")) == ["MOST FAMOUS PEOPLE IN THE UK"]
+        assert len(self._h1s(build_ranking_page("2026-M09"))) == 1

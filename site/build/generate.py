@@ -344,6 +344,7 @@ def build_ranking_page(week: str) -> str:
         ranking_schema=schema,
         site_schema=website_schema(),
         page_number=PAGE_HOME,
+        page_heading="The World's Most Famous People",
         page_title=f"Who's Most Famous? Monthly League Table, {month}",
         page_description=(
             "A monthly league table of the world's most famous people, ranked "
@@ -378,6 +379,7 @@ def build_category_page(week: str, category: str) -> str:
         ranking_schema=schema,
         page_number=page_num,
         filter_label=category.title(),
+        page_heading=f"Most Famous {CATEGORY_PLURALS.get(category, category + 's')}",
         noindex=_mark_thin(f"/category/{category}", rankings),
         filter_type="category",
         filter_slug=category,
@@ -417,6 +419,7 @@ def build_region_page(week: str, region: str) -> str:
         ranking_schema=schema,
         page_number=page_num,
         filter_label=region.upper(),
+        page_heading=f"Most Famous People in {REGION_NAMES.get(region, region.upper())}",
         filter_type="region",
         filter_slug=region,
         region_name=REGION_NAMES.get(region, region.upper()),

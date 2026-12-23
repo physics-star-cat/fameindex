@@ -104,6 +104,13 @@ body.teletext {
     color: var(--pink);
 }
 
+/* Page heading: one h1 per page, naming its subject. Sized like the old h2. */
+.teletext-content h1 {
+    color: var(--cyan);
+    font-size: 1.5em;
+    margin-bottom: 0.5rem;
+}
+
 /* Ranking table */
 .ranking-table h2 {
     color: var(--cyan);
@@ -167,7 +174,7 @@ body.teletext {
 }
 
 /* Person profile */
-.person-profile h2 {
+.teletext-content .person-profile h1 {
     color: var(--pink);
     font-size: 1.25rem;
     margin-bottom: 1rem;
@@ -207,7 +214,7 @@ body.teletext {
 }
 
 /* Blog posts */
-.blog-post h2 {
+.teletext-content .blog-post h1 {
     color: var(--pink);
     margin-bottom: 0.5rem;
 }
@@ -264,7 +271,7 @@ body.teletext {
 }
 
 /* Blog index */
-.blog-index h2 {
+.teletext-content .blog-index h1 {
     color: var(--cyan);
     margin-bottom: 0.5rem;
 }

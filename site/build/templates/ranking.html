@@ -17,5 +17,6 @@
 {% block timestamp %}{{ week|period_long }}{% endblock %}
 
 {% block content %}
+<h1>{{ page_heading|upper }}</h1>
 {% include "_ranking_table.html" %}
 {% endblock %}
