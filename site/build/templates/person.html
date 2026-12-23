@@ -17,6 +17,7 @@
 {% block content %}
 <article class="person-profile">
     <h1>{{ person.name }}</h1>
+    <p class="lead">{{ lead }}</p>
     <div class="person-stats">
         <div class="stat">
             <span class="stat-label">FAME SCORE</span>
@@ -47,6 +48,8 @@
             <span class="stat-value">{{ person.controversy }}</span>
         </div>
     </div>
+
+    <p class="person-compare"><a href="/whos-more-famous#{{ person.slug }}">Is {{ person.name }} more famous than…? Compare &#9658;</a></p>
 
     <section class="history">
         <h3>RECENT MONTHS</h3>

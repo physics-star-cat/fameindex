@@ -18,5 +18,6 @@
 
 {% block content %}
 <h1>{{ page_heading|upper }}</h1>
+{% if lead %}<p class="lead">{{ lead }} <a href="/whos-more-famous">Play Who's More Famous?</a></p>{% endif %}
 {% include "_ranking_table.html" %}
 {% endblock %}

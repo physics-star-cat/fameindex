@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Who&#39;s More Famous? Play the Game or Compare Two People</title>
+    <meta name="description" content="Guess who&#39;s more famous, or compare any two celebrities by fame score. Free game using real monthly search, news and social data.">
+    <link rel="canonical" href="https://fameindex.net/whos-more-famous">
+    
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Who&#39;s More Famous? Play the Game or Compare Two People">
+    <meta property="og:description" content="Guess who&#39;s more famous, or compare any two celebrities by fame score. Free game using real monthly search, news and social data.">
+    <meta property="og:url" content="https://fameindex.net/whos-more-famous">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Fame Index">
+    <meta property="og:image" content="https://fameindex.net/static/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Who&#39;s More Famous? Play the Game or Compare Two People">
+    <meta name="twitter:description" content="Guess who&#39;s more famous, or compare any two celebrities by fame score. Free game using real monthly search, news and social data.">
+
+    <link rel="stylesheet" href="/static/css/teletext.css?v=4">
+    
+    <!-- Google Analytics — replace G-SYYZT2X3TF with your Measurement ID -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-SYYZT2X3TF"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-SYYZT2X3TF');
+    </script>
+</head>
+<body class="teletext">
+    <header class="teletext-header">
+        <div class="header-top">
+            <div class="page-number">P150</div>
+            
+            
+            <details class="period-picker">
+                <summary aria-label="Choose a month">Nov-2026 &#9662;</summary>
+                <ul>
+                    
+                    <li>
+                        <a href="/month/2026-M11" class="is-current" aria-current="page">
+                            Nov-2026 &#9679;
+                        </a>
+                    </li>
+                    
+                    <li>
+                        <a href="/month/2026-M10">
+                            Oct-2026
+                        </a>
+                    </li>
+                    
+                    <li>
+                        <a href="/month/2026-M09">
+                            Sep-2026
+                        </a>
+                    </li>
+                    
+                    <li>
+                        <a href="/month/2026-M08">
+                            Aug-2026
+                        </a>
+                    </li>
+                    
+                    <li>
+                        <a href="/month/2026-M07">
+                            Jul-2026
+                        </a>
+                    </li>
+                    
+                    <li>
+                        <a href="/month/2026-M06">
+                            Jun-2026
+                        </a>
+                    </li>
+                    
+                    <li>
+                        <a href="/month/2026-M05">
+                            May-2026
+                        </a>
+                    </li>
+                    
+                    <li>
+                        <a href="/month/2026-M04">
+                            Apr-2026
+                        </a>
+                    </li>
+                    
+                    <li>
+                        <a href="/month/2026-M03">
+                            Mar-2026
+                        </a>
+                    </li>
+                    
+                    <li>
+                        <a href="/month/2026-M02">
+                            Feb-2026
+                        </a>
+                    </li>
+                    
+                    <li>
+                        <a href="/month/2026-M01">
+                            Jan-2026
+                        </a>
+                    </li>
+                    
+                </ul>
+            </details>
+            
+            <div class="timestamp">November 2026</div>
+        </div>
+        <p class="site-title"><span class="title-fame">FAME</span> <span class="title-index">INDEX</span></p>
+    </header>
+
+    <nav class="teletext-nav">
+        <a href="/">Overall</a>
+        
+        <a href="/category/musician">Music</a>
+        <a href="/category/actor">Film/TV</a>
+        <a href="/category/athlete">Sport</a>
+        <a href="/category/politician">Politics</a>
+        
+        <a href="/whos-more-famous">Who's More Famous?</a>
+        <a href="/blog">Blog</a>
+        <a href="/methodology">How It Works</a>
+        <a href="/about">About</a>
+    </nav>
+
+    <main class="teletext-content">
+        
+<article class="more-famous">
+    <h1>WHO'S MORE FAMOUS?</h1>
+    <p class="lead">Guess which of two famous people got more attention in November 2026, or pick any two and compare them. Answers come from the monthly fame scores of 133 public figures.</p>
+
+    <section class="mf-game" id="game" hidden>
+        <h2>PLAY</h2>
+        <p id="game-prompt" aria-live="polite">Who's more famous?</p>
+        <div class="mf-cards">
+            <button type="button" class="mf-card" id="card-0"></button>
+            <span class="mf-vs">V</span>
+            <button type="button" class="mf-card" id="card-1"></button>
+        </div>
+        <p class="mf-status">STREAK <span id="streak">0</span> &nbsp; BEST <span id="best">0</span>
+            <button type="button" class="mf-button" id="next" hidden>NEXT PAIR &#9658;</button></p>
+    </section>
+
+    <section class="mf-compare" id="compare">
+        <h2>COMPARE TWO PEOPLE</h2>
+        <form id="compare-form" class="mf-form" hidden>
+            <label>FIRST <select id="pick-a"></select></label>
+            <label>SECOND <select id="pick-b"></select></label>
+        </form>
+        <div id="compare-result" aria-live="polite"></div>
+        <noscript><p>Choosing your own pair needs JavaScript. The match-ups below work without it.</p></noscript>
+    </section>
+
+    
+    <section class="mf-matchups">
+        <h2>POPULAR MATCH-UPS</h2>
+        <table>
+            <thead><tr><th>MORE FAMOUS</th><th>SCORE</th><th>LESS FAMOUS</th><th>SCORE</th></tr></thead>
+            <tbody>
+                
+                <tr>
+                    <td class="win"><a href="/person/cristiano-ronaldo">Cristiano Ronaldo</a></td>
+                    <td>65.3</td>
+                    <td><a href="/person/lionel-messi">Lionel Messi</a></td>
+                    <td>58.4</td>
+                </tr>
+                
+                <tr>
+                    <td class="win"><a href="/person/taylor-swift">Taylor Swift</a></td>
+                    <td>66.5</td>
+                    <td><a href="/person/beyonce">Beyoncé</a></td>
+                    <td>58.1</td>
+                </tr>
+                
+                <tr>
+                    <td class="win"><a href="/person/donald-trump">Donald Trump</a></td>
+                    <td>80.2</td>
+                    <td><a href="/person/elon-musk">Elon Musk</a></td>
+                    <td>74.6</td>
+                </tr>
+                
+                <tr>
+                    <td class="win"><a href="/person/cristiano-ronaldo">Cristiano Ronaldo</a></td>
+                    <td>65.3</td>
+                    <td><a href="/person/mrbeast">MrBeast</a></td>
+                    <td>51.0</td>
+                </tr>
+                
+                <tr>
+                    <td class="win"><a href="/person/rihanna">Rihanna</a></td>
+                    <td>56.6</td>
+                    <td><a href="/person/neymar">Neymar</a></td>
+                    <td>49.9</td>
+                </tr>
+                
+                <tr>
+                    <td class="win"><a href="/person/drake">Drake</a></td>
+                    <td>63.4</td>
+                    <td><a href="/person/kendrick-lamar">Kendrick Lamar</a></td>
+                    <td>56.0</td>
+                </tr>
+                
+                <tr>
+                    <td class="win"><a href="/person/mrbeast">MrBeast</a></td>
+                    <td>51.0</td>
+                    <td><a href="/person/ishowspeed">IShowSpeed</a></td>
+                    <td>48.2</td>
+                </tr>
+                
+                <tr>
+                    <td class="win"><a href="/person/kim-kardashian">Kim Kardashian</a></td>
+                    <td>58.3</td>
+                    <td><a href="/person/kylie-jenner">Kylie Jenner</a></td>
+                    <td>55.2</td>
+                </tr>
+                
+                <tr>
+                    <td class="win"><a href="/person/stephen-curry">Stephen Curry</a></td>
+                    <td>65.0</td>
+                    <td><a href="/person/lebron-james">LeBron James</a></td>
+                    <td>64.6</td>
+                </tr>
+                
+                <tr>
+                    <td class="win"><a href="/person/ksi">KSI</a></td>
+                    <td>58.8</td>
+                    <td><a href="/person/logan-paul">Logan Paul</a></td>
+                    <td>49.0</td>
+                </tr>
+                
+            </tbody>
+        </table>
+    </section>
+    
+
+    <section>
+        <h2>HOW IT'S DECIDED</h2>
+        <p>Each person gets a monthly score built from search interest, news, social buzz, creative work and awards. The higher score wins. It measures attention this month, not lifetime fame, so results change. <a href="/methodology">How fame is measured</a>. <a href="/">Full fame rankings</a>.</p>
+    </section>
+</article>
+<script type="application/json" id="fame-data">{"month": "November 2026", "months": ["Nov-2026", "Oct-2026", "Sep-2026", "Aug-2026", "Jul-2026", "Jun-2026", "May-2026", "Apr-2026", "Mar-2026", "Feb-2026", "Jan-2026"], "people": [{"category": "business", "history": [88.6, 59.5, 72.9, 50.7, 54.5, 58.7, 66.1, 56.8, 58.1, 58.0, 57.4], "name": "Jensen Huang", "rank": 1, "score": 88.6, "slug": "jensen-huang"}, {"category": "politician", "history": [80.2, 76.6, 75.9, 77.1, 74.0, 76.9, 78.6, 80.0, 80.5, 77.0, 84.6], "name": "Donald Trump", "rank": 2, "score": 80.2, "slug": "donald-trump"}, {"category": "politician", "history": [75.1, 66.0, 65.0, 69.4, 67.9, 70.4, 70.4, 67.6, 70.8, 72.3, 70.6], "name": "Barack Obama", "rank": 3, "score": 75.1, "slug": "barack-obama"}, {"category": "politician", "history": [74.9, 75.6, 77.4, 72.6, 73.7, 71.2, 77.0, 70.7, 75.1, 75.6, 70.9], "name": "Vladimir Putin", "rank": 4, "score": 74.9, "slug": "vladimir-putin"}, {"category": "politician", "history": [74.7, 66.8, 62.8, 72.0, 71.1, 66.3, 71.1, 70.8, 69.2, 71.2, 69.7], "name": "Joe Biden", "rank": 5, "score": 74.7, "slug": "joe-biden"}, {"category": "business", "history": [74.6, 75.5, 72.0, 66.3, 65.6, 79.3, 68.8, 73.2, 66.0, 77.2, 70.5], "name": "Elon Musk", "rank": 6, "score": 74.6, "slug": "elon-musk"}, {"category": "business", "history": [71.5, 70.3, 59.9, 67.7, 62.7, 67.1, 72.2, 67.7, 65.9, 72.1, 63.3], "name": "Jeff Bezos", "rank": 7, "score": 71.5, "slug": "jeff-bezos"}, {"category": "musician", "history": [70.1, 59.1, 64.1, 62.7, 63.6, 64.7, 59.7, 68.0, 64.3, 63.3, 69.4], "name": "Kanye West", "rank": 8, "score": 70.1, "slug": "kanye-west"}, {"category": "politician", "history": [69.8, 55.9, 56.1, 65.0, 54.9, 63.6, 46.3, 60.1, 59.4, 50.3, 60.4], "name": "Ron DeSantis", "rank": 9, "score": 69.8, "slug": "ron-desantis"}, {"category": "politician", "history": [69.5, 68.1, 71.6, 62.1, 69.0, 74.9, 74.7, 71.4, 72.5, 73.0, 71.8], "name": "Narendra Modi", "rank": 10, "score": 69.5, "slug": "narendra-modi"}, {"category": "politician", "history": [68.9, 71.1, 70.2, 65.9, 66.8, 69.0, 62.9, 68.8, 84.4, 67.8, 64.3], "name": "Benjamin Netanyahu", "rank": 11, "score": 68.9, "slug": "benjamin-netanyahu"}, {"category": "politician", "history": [68.1, 62.9, 66.4, 60.9, 73.5, 56.8, 60.8, 65.3, 68.1, 58.5, 67.2], "name": "Pedro Sanchez", "rank": 12, "score": 68.1, "slug": "pedro-sanchez"}, {"category": "other", "history": [67.9, 71.2, null, null, null, null, null, null, null, null, null], "name": "Pope Leo XIV", "rank": 13, "score": 67.9, "slug": "pope-leo-xiv"}, {"category": "business", "history": [67.3, 54.9, 67.4, 60.3, 57.9, 69.7, 60.9, 63.2, 56.5, 76.3, 65.6], "name": "Bill Gates", "rank": 14, "score": 67.3, "slug": "bill-gates"}, {"category": "actor", "history": [67.2, 56.2, 61.7, 65.6, 86.1, 59.6, 75.0, 58.2, 57.4, 55.3, 66.5], "name": "Christopher Nolan", "rank": 15, "score": 67.2, "slug": "christopher-nolan"}, {"category": "athlete", "history": [67.1, 61.8, 62.3, 59.7, 60.5, 74.0, 56.1, 60.9, 68.4, 63.8, 58.1], "name": "Lewis Hamilton", "rank": 16, "score": 67.1, "slug": "lewis-hamilton"}, {"category": "musician", "history": [66.5, 70.4, 70.0, 68.0, 78.2, 71.8, 70.1, 71.6, 73.8, 67.8, 73.0], "name": "Taylor Swift", "rank": 17, "score": 66.5, "slug": "taylor-swift"}, {"category": "politician", "history": [66.5, 57.8, null, null, null, null, null, null, null, null, null], "name": "Rahul Gandhi", "rank": 18, "score": 66.5, "slug": "rahul-gandhi"}, {"category": "actor", "history": [66.2, 68.1, 69.7, 58.5, 62.6, 64.3, 58.4, 57.4, 67.6, 59.6, 72.8], "name": "Jennifer Lawrence", "rank": 19, "score": 66.2, "slug": "jennifer-lawrence"}, {"category": "musician", "history": [66.1, 67.4, 62.4, 66.2, 63.6, 71.2, 66.3, 73.5, 65.2, 51.8, 59.7], "name": "Olivia Rodrigo", "rank": 20, "score": 66.1, "slug": "olivia-rodrigo"}, {"category": "musician", "history": [65.8, 52.2, 64.9, 65.2, 57.3, 60.5, 69.2, 65.5, 64.1, 66.9, 67.1], "name": "Billie Eilish", "rank": 21, "score": 65.8, "slug": "billie-eilish"}, {"category": "politician", "history": [65.6, 68.6, 63.3, 66.2, 64.1, 62.9, 66.4, 61.5, 72.1, 57.3, 63.1], "name": "Volodymyr Zelenskyy", "rank": 22, "score": 65.6, "slug": "volodymyr-zelenskyy"}, {"category": "actor", "history": [65.5, 61.2, 61.1, 58.4, 65.1, 53.7, 61.2, 60.2, 67.3, 56.1, 59.7], "name": "Shah Rukh Khan", "rank": 23, "score": 65.5, "slug": "shah-rukh-khan"}, {"category": "athlete", "history": [65.3, 73.4, 63.5, 67.3, 73.3, 79.5, 71.4, 74.8, 64.0, 66.1, 64.7], "name": "Cristiano Ronaldo", "rank": 24, "score": 65.3, "slug": "cristiano-ronaldo"}, {"category": "politician", "history": [65.0, 61.7, null, null, null, null, null, null, null, null, null], "name": "Mark Carney", "rank": 25, "score": 65.0, "slug": "mark-carney"}, {"category": "athlete", "history": [65.0, 57.8, 56.3, 55.9, 56.7, 58.7, 60.6, 62.5, 61.0, 57.8, 61.7], "name": "Stephen Curry", "rank": 26, "score": 65.0, "slug": "stephen-curry"}, {"category": "athlete", "history": [64.9, 57.4, 64.6, 60.9, 46.0, 62.5, 58.2, 51.5, 52.4, 57.6, 58.1], "name": "Patrick Mahomes", "rank": 27, "score": 64.9, "slug": "patrick-mahomes"}, {"category": "athlete", "history": [64.6, 69.1, 65.9, 58.8, 73.5, 68.7, 66.8, 64.7, 68.4, 65.3, 68.8], "name": "LeBron James", "rank": 28, "score": 64.6, "slug": "lebron-james"}, {"category": "royal", "history": [64.4, 63.4, null, null, null, null, null, null, null, null, null], "name": "Prince Harry", "rank": 29, "score": 64.4, "slug": "prince-harry"}, {"category": "politician", "history": [64.2, 63.5, 52.5, 61.7, 57.3, 60.4, 58.4, 58.7, 57.8, 57.6, 55.9], "name": "Bernie Sanders", "rank": 30, "score": 64.2, "slug": "bernie-sanders"}, {"category": "actor", "history": [63.7, 58.1, 56.2, 58.1, 73.5, 49.1, 58.9, 60.6, 76.1, 55.8, 65.2], "name": "Ryan Gosling", "rank": 31, "score": 63.7, "slug": "ryan-gosling"}, {"category": "athlete", "history": [63.7, 58.3, 50.7, 59.0, 57.5, 61.6, 55.9, 48.0, 54.2, 70.8, 55.2], "name": "Simone Biles", "rank": 32, "score": 63.7, "slug": "simone-biles"}, {"category": "actor", "history": [63.6, 67.6, 56.7, 62.5, 64.3, 55.0, 67.6, 61.8, 49.6, 62.1, 63.6], "name": "Robert Downey Jr.", "rank": 33, "score": 63.6, "slug": "robert-downey-jr"}, {"category": "musician", "history": [63.4, 58.8, 70.3, 59.0, 63.6, 58.2, 69.5, 65.2, 63.6, 63.6, 61.4], "name": "Drake", "rank": 34, "score": 63.4, "slug": "drake"}, {"category": "actor", "history": [63.3, 63.5, 61.5, 63.6, 64.7, 58.1, 61.7, 60.3, 68.4, 64.5, 71.8], "name": "Leonardo DiCaprio", "rank": 35, "score": 63.3, "slug": "leonardo-dicaprio"}, {"category": "musician", "history": [63.3, 68.1, 53.8, 66.7, 57.5, 68.8, 70.1, 59.9, 60.5, 59.4, 68.1], "name": "Dua Lipa", "rank": 36, "score": 63.3, "slug": "dua-lipa"}, {"category": "politician", "history": [63.0, 58.8, 59.3, 56.6, 62.4, 54.4, 61.0, 55.5, 58.9, 59.7, 55.1], "name": "Anthony Albanese", "rank": 37, "score": 63.0, "slug": "anthony-albanese"}, {"category": "actor", "history": [62.8, 53.6, 51.7, 58.7, 61.8, 64.5, 53.9, 57.6, 69.8, 59.1, 70.6], "name": "Timoth\u00e9e Chalamet", "rank": 38, "score": 62.8, "slug": "timothee-chalamet"}, {"category": "athlete", "history": [62.6, 55.2, 61.5, 53.3, 57.4, 63.3, 67.4, 64.8, 68.3, 55.1, 61.3], "name": "Virat Kohli", "rank": 39, "score": 62.6, "slug": "virat-kohli"}, {"category": "musician", "history": [62.5, 54.5, 51.2, 53.1, 63.1, 58.0, 53.3, 55.1, 52.5, 55.5, 54.5], "name": "Travis Scott", "rank": 40, "score": 62.5, "slug": "travis-scott"}, {"category": "business", "history": [62.4, 61.7, 60.4, 64.7, 62.3, 55.3, 62.4, 64.1, 61.2, 58.7, 64.3], "name": "Oprah Winfrey", "rank": 41, "score": 62.4, "slug": "oprah-winfrey"}, {"category": "musician", "history": [62.3, 58.1, 58.7, 62.1, 59.7, 53.1, 58.5, 59.3, 63.6, 62.6, 66.4], "name": "Bruno Mars", "rank": 42, "score": 62.3, "slug": "bruno-mars"}, {"category": "business", "history": [62.3, 65.2, 67.1, 61.3, 62.2, 57.0, 63.4, 62.6, 62.1, 65.5, 59.2], "name": "Mark Zuckerberg", "rank": 43, "score": 62.3, "slug": "mark-zuckerberg"}, {"category": "politician", "history": [62.3, 62.7, 50.6, 60.5, 54.8, 53.1, 58.1, 55.1, 60.6, 61.9, 60.0], "name": "Gavin Newsom", "rank": 44, "score": 62.3, "slug": "gavin-newsom"}, {"category": "politician", "history": [62.1, 55.6, 39.1, 52.8, 55.3, 50.0, 51.3, 46.8, 52.9, 46.7, 52.1], "name": "Nikki Haley", "rank": 45, "score": 62.1, "slug": "nikki-haley"}, {"category": "actor", "history": [62.0, 56.5, 51.8, 57.1, 64.5, 51.4, 55.7, 60.1, 56.6, 66.4, 56.6], "name": "Chris Hemsworth", "rank": 46, "score": 62.0, "slug": "chris-hemsworth"}, {"category": "politician", "history": [61.8, 61.5, 57.5, 61.9, 61.6, 60.7, 60.8, 57.4, 58.9, 66.2, 63.4], "name": "Kamala Harris", "rank": 47, "score": 61.8, "slug": "kamala-harris"}, {"category": "politician", "history": [61.5, 52.2, 60.7, 52.3, 58.9, 60.0, 62.4, 62.7, 55.4, 53.8, 64.5], "name": "Giorgia Meloni", "rank": 48, "score": 61.5, "slug": "giorgia-meloni"}, {"category": "musician", "history": [61.5, 66.7, 60.3, 63.6, 62.2, 61.4, 75.0, 55.4, 61.6, 62.1, 65.5], "name": "Adele", "rank": 49, "score": 61.5, "slug": "adele"}, {"category": "politician", "history": [61.3, 56.5, 56.7, 61.0, 59.6, 60.6, 56.6, 66.4, 54.4, 59.3, 60.2], "name": "Justin Trudeau", "rank": 50, "score": 61.3, "slug": "justin-trudeau"}, {"category": "politician", "history": [61.2, 54.3, 59.2, 55.2, 53.3, 44.8, 57.9, 58.5, 47.0, 45.5, 47.8], "name": "Xi Jinping", "rank": 51, "score": 61.2, "slug": "xi-jinping"}, {"category": "business", "history": [60.7, 64.2, 64.4, 60.9, 57.7, 58.3, 57.5, 68.1, 62.6, 62.6, 58.1], "name": "Sam Altman", "rank": 52, "score": 60.7, "slug": "sam-altman"}, {"category": "actor", "history": [60.2, 59.2, 58.2, 53.9, 66.2, 43.6, 63.5, 51.7, 68.3, 63.1, 63.6], "name": "Cillian Murphy", "rank": 53, "score": 60.2, "slug": "cillian-murphy"}, {"category": "musician", "history": [59.5, 61.2, 70.3, 69.9, 59.1, 54.6, 65.6, 68.5, 64.4, 68.7, 72.7], "name": "Lady Gaga", "rank": 54, "score": 59.5, "slug": "lady-gaga"}, {"category": "musician", "history": [59.4, 64.1, 63.3, 63.0, 68.2, 56.6, 61.3, 73.8, 66.6, 62.4, 60.9], "name": "Justin Bieber", "rank": 55, "score": 59.4, "slug": "justin-bieber"}, {"category": "actor", "history": [59.2, 48.3, 50.5, 51.5, 49.2, 46.6, 52.8, 54.1, 50.1, 51.7, 52.2], "name": "Austin Butler", "rank": 56, "score": 59.2, "slug": "austin-butler"}, {"category": "politician", "history": [59.1, 57.3, 57.9, 48.1, 54.7, 58.3, 50.8, 54.9, 55.5, 54.0, 64.4], "name": "Ursula von der Leyen", "rank": 57, "score": 59.1, "slug": "ursula-von-der-leyen"}, {"category": "politician", "history": [59.0, 60.9, 63.7, 57.6, 70.1, 71.5, 75.4, 50.7, 37.7, 45.0, 67.5], "name": "Andy Burnham", "rank": 58, "score": 59.0, "slug": "andy-burnham"}, {"category": "actor", "history": [58.9, 61.1, 49.6, 61.5, 62.0, 58.4, 62.3, 57.2, 58.6, 55.8, 60.2], "name": "Dwayne Johnson", "rank": 59, "score": 58.9, "slug": "dwayne-johnson"}, {"category": "athlete", "history": [58.8, 58.7, 56.0, 52.4, 77.0, 74.4, 61.9, 59.2, 61.0, 58.1, 60.1], "name": "Erling Haaland", "rank": 60, "score": 58.8, "slug": "erling-haaland"}, {"category": "politician", "history": [58.8, 59.3, 66.4, 54.8, 70.8, 77.5, 74.5, 71.6, 62.5, 69.4, 73.0], "name": "Keir Starmer", "rank": 61, "score": 58.8, "slug": "keir-starmer"}, {"category": "creator", "history": [58.8, 64.8, 56.9, 56.4, 53.7, 62.2, 62.0, 59.6, 63.0, 57.5, 61.2], "name": "KSI", "rank": 62, "score": 58.8, "slug": "ksi"}, {"category": "actor", "history": [58.6, 62.6, 54.1, 56.4, 54.9, 60.2, 58.2, 58.5, 58.4, 63.1, 64.9], "name": "Pedro Pascal", "rank": 63, "score": 58.6, "slug": "pedro-pascal"}, {"category": "actor", "history": [58.6, 51.7, 63.1, 59.2, 61.4, 53.6, 56.7, 51.9, 68.0, 59.5, 66.8], "name": "Emma Stone", "rank": 64, "score": 58.6, "slug": "emma-stone"}, {"category": "athlete", "history": [58.4, 66.9, 66.2, 65.9, 78.4, 83.5, 68.0, 63.5, 77.0, 61.4, 59.0], "name": "Lionel Messi", "rank": 65, "score": 58.4, "slug": "lionel-messi"}, {"category": "politician", "history": [58.4, 46.8, 47.9, 47.7, 53.8, 46.7, 47.0, 53.3, 54.5, 53.9, 42.3], "name": "Jacinda Ardern", "rank": 66, "score": 58.4, "slug": "jacinda-ardern"}, {"category": "business", "history": [58.3, 66.2, 56.5, 56.9, 56.6, 64.5, 51.1, 65.9, 58.7, 57.7, 60.7], "name": "Kim Kardashian", "rank": 67, "score": 58.3, "slug": "kim-kardashian"}, {"category": "business", "history": [58.1, 48.6, 67.1, 66.4, 46.1, 56.8, 51.5, 74.2, 52.7, 59.7, 51.5], "name": "Tim Cook", "rank": 68, "score": 58.1, "slug": "tim-cook"}, {"category": "musician", "history": [58.1, 48.4, 55.1, 55.1, 58.0, 56.1, 54.4, 60.1, 56.2, 52.9, 54.5], "name": "Beyonc\u00e9", "rank": 69, "score": 58.1, "slug": "beyonce"}, {"category": "athlete", "history": [57.8, 46.2, 61.5, 60.8, 54.3, 73.6, 65.2, 55.4, 45.4, 56.8, 61.2], "name": "Serena Williams", "rank": 70, "score": 57.8, "slug": "serena-williams"}, {"category": "musician", "history": [57.8, 56.7, 57.1, 63.2, 66.5, 66.8, 64.5, 57.1, 52.8, 63.9, 58.8], "name": "Shakira", "rank": 71, "score": 57.8, "slug": "shakira"}, {"category": "actor", "history": [57.7, 57.9, 59.3, 60.0, 65.2, 50.1, 72.4, 53.2, 60.0, 69.5, 75.1], "name": "Margot Robbie", "rank": 72, "score": 57.7, "slug": "margot-robbie"}, {"category": "actor", "history": [57.6, 66.1, 53.4, 60.7, 58.4, 55.5, 63.0, 67.9, 48.0, 54.6, 66.4], "name": "Keanu Reeves", "rank": 73, "score": 57.6, "slug": "keanu-reeves"}, {"category": "musician", "history": [57.5, 51.6, 82.2, 56.5, 65.2, 62.0, 54.1, 68.8, 55.5, 60.9, 62.3], "name": "Ed Sheeran", "rank": 74, "score": 57.5, "slug": "ed-sheeran"}, {"category": "politician", "history": [57.4, 58.2, 59.5, 53.0, 64.0, 53.8, 53.4, 63.6, 59.2, 56.0, 58.9], "name": "Javier Milei", "rank": 75, "score": 57.4, "slug": "javier-milei"}, {"category": "politician", "history": [57.0, 56.5, 58.0, 51.7, 64.6, 56.6, 59.7, 66.1, 51.6, 53.8, 67.2], "name": "Boris Johnson", "rank": 76, "score": 57.0, "slug": "boris-johnson"}, {"category": "athlete", "history": [56.8, 52.5, 60.0, 49.6, 69.3, 54.8, 58.8, 50.6, 58.7, 51.3, 58.6], "name": "Travis Kelce", "rank": 77, "score": 56.8, "slug": "travis-kelce"}, {"category": "musician", "history": [56.6, 54.5, 50.4, 59.2, 56.2, 50.6, 60.6, 46.0, 63.1, 53.5, 67.5], "name": "Rihanna", "rank": 78, "score": 56.6, "slug": "rihanna"}, {"category": "actor", "history": [56.6, 62.8, 56.4, 60.5, 60.5, 50.4, 58.2, 54.8, 59.5, 50.0, 54.9], "name": "Florence Pugh", "rank": 79, "score": 56.6, "slug": "florence-pugh"}, {"category": "athlete", "history": [56.2, 64.8, 54.9, 59.2, 60.7, 66.4, 58.3, 62.6, 62.7, 54.1, 58.0], "name": "Shohei Ohtani", "rank": 80, "score": 56.2, "slug": "shohei-ohtani"}, {"category": "politician", "history": [56.0, 51.2, 41.7, 57.7, 51.0, 45.6, 50.4, 50.5, 44.7, 52.0, 52.5], "name": "Alexandria Ocasio-Cortez", "rank": 81, "score": 56.0, "slug": "aoc"}, {"category": "musician", "history": [56.0, 62.6, 64.2, 50.5, 54.9, 59.5, 60.5, 62.6, 58.9, 73.0, 60.1], "name": "Kendrick Lamar", "rank": 82, "score": 56.0, "slug": "kendrick-lamar"}, {"category": "actor", "history": [55.8, 57.2, 57.0, 62.8, 66.0, 64.8, 59.5, 61.8, 68.6, 57.0, 61.0], "name": "Zendaya", "rank": 83, "score": 55.8, "slug": "zendaya"}, {"category": "actor", "history": [55.8, 58.4, 54.4, 60.4, 51.3, 61.0, 62.7, 61.8, 57.7, 61.3, 66.5], "name": "Jacob Elordi", "rank": 84, "score": 55.8, "slug": "jacob-elordi"}, {"category": "business", "history": [55.2, 58.8, 48.5, 57.2, 61.7, 43.9, 58.4, 52.8, 57.0, 56.8, 64.3], "name": "Kylie Jenner", "rank": 85, "score": 55.2, "slug": "kylie-jenner"}, {"category": "musician", "history": [55.0, 62.1, 59.2, 49.9, 55.3, 54.9, 59.0, 56.7, 58.8, 54.1, 54.2], "name": "Rosal\u00eda", "rank": 86, "score": 55.0, "slug": "rosalia"}, {"category": "musician", "history": [55.0, 59.2, 48.1, 50.3, 55.0, 55.1, 60.3, 47.3, 52.5, 59.8, 62.0], "name": "SZA", "rank": 87, "score": 55.0, "slug": "sza"}, {"category": "actor", "history": [54.8, 58.7, 66.0, 57.3, 45.4, 51.6, 61.9, 61.6, 62.3, 52.8, 59.8], "name": "Deepika Padukone", "rank": 88, "score": 54.8, "slug": "deepika-padukone"}, {"category": "politician", "history": [54.5, 48.8, 47.2, 44.8, 53.2, 54.5, 39.3, 61.0, 46.3, 47.5, 50.8], "name": "JD Vance", "rank": 89, "score": 54.5, "slug": "jd-vance"}, {"category": "athlete", "history": [54.4, 52.6, 50.6, 46.6, 73.6, 62.5, 52.3, 53.6, 58.2, 38.9, 50.1], "name": "Jude Bellingham", "rank": 90, "score": 54.4, "slug": "jude-bellingham"}, {"category": "athlete", "history": [54.0, 55.1, 49.5, 47.3, 36.5, 51.8, 55.5, 51.3, 50.1, 69.0, 54.3], "name": "Connor McDavid", "rank": 91, "score": 54.0, "slug": "connor-mcdavid"}, {"category": "musician", "history": [53.3, 57.3, 56.7, 55.3, 58.7, 54.3, 54.9, 59.5, 63.8, 52.7, 68.2], "name": "Harry Styles", "rank": 92, "score": 53.3, "slug": "harry-styles"}, {"category": "politician", "history": [53.0, 54.2, 47.4, 55.5, 68.0, 54.7, 67.0, 51.7, 56.1, 57.9, 53.3], "name": "Nigel Farage", "rank": 93, "score": 53.0, "slug": "nigel-farage"}, {"category": "athlete", "history": [52.6, 61.0, 56.6, 56.7, 68.6, 58.6, 62.4, 56.5, 51.4, 62.3, 67.9], "name": "Novak Djokovic", "rank": 94, "score": 52.6, "slug": "novak-djokovic"}, {"category": "politician", "history": [52.1, 47.2, 47.3, 41.8, 66.0, 63.3, 60.2, 52.7, 57.4, 44.4, 46.5], "name": "Graham Platner", "rank": 95, "score": 52.1, "slug": "graham-platner"}, {"category": "athlete", "history": [52.0, 60.9, 58.8, 49.6, 72.3, 72.2, 57.3, 61.0, 59.6, 54.0, 57.8], "name": "Kylian Mbapp\u00e9", "rank": 96, "score": 52.0, "slug": "kylian-mbappe"}, {"category": "musician", "history": [51.9, 41.6, 39.5, 43.6, 43.2, 47.9, 46.5, 45.0, 46.6, 51.6, 48.6], "name": "BLACKPINK", "rank": 97, "score": 51.9, "slug": "blackpink"}, {"category": "creator", "history": [51.0, 49.9, 51.1, 47.4, 50.5, 52.9, 51.1, 56.9, 51.4, 53.8, 58.1], "name": "MrBeast", "rank": 98, "score": 51.0, "slug": "mrbeast"}, {"category": "musician", "history": [50.6, 57.2, 48.0, 43.6, 58.5, 48.4, 52.2, 48.0, 65.0, 40.0, 60.8], "name": "BTS", "rank": 99, "score": 50.6, "slug": "bts"}, {"category": "athlete", "history": [49.9, 55.7, 55.0, 54.2, 64.3, 60.0, 62.9, 59.1, 57.3, 59.1, 49.4], "name": "Neymar", "rank": 100, "score": 49.9, "slug": "neymar"}, {"category": "actor", "history": [49.5, 37.6, 35.5, 52.9, 31.8, 39.5, 46.0, 44.0, 36.0, 38.3, 45.1], "name": "Ana de Armas", "rank": 101, "score": 49.5, "slug": "ana-de-armas"}, {"category": "creator", "history": [49.0, 46.5, 56.7, 49.7, 57.4, 41.6, 54.7, 55.5, 59.2, 58.0, 52.9], "name": "Logan Paul", "rank": 102, "score": 49.0, "slug": "logan-paul"}, {"category": "politician", "history": [48.8, 63.0, null, null, null, null, null, null, null, null, null], "name": "Gyanesh Kumar", "rank": 103, "score": 48.8, "slug": "gyanesh-kumar"}, {"category": "musician", "history": [48.5, 49.3, 41.8, 50.0, 28.6, 44.5, 43.1, 43.3, 51.8, 47.5, 38.5], "name": "Doja Cat", "rank": 104, "score": 48.5, "slug": "doja-cat"}, {"category": "creator", "history": [48.2, 42.4, 38.2, 37.7, 55.9, 49.9, 41.2, 56.9, 40.7, 45.6, 60.9], "name": "IShowSpeed", "rank": 105, "score": 48.2, "slug": "ishowspeed"}, {"category": "politician", "history": [48.1, 58.4, 56.7, 41.4, 52.6, 58.5, 49.9, 49.8, 51.2, 51.6, 65.5], "name": "Emmanuel Macron", "rank": 106, "score": 48.1, "slug": "emmanuel-macron"}, {"category": "musician", "history": [47.9, 52.6, 49.3, 59.7, 47.9, 49.4, 50.5, 55.0, 56.1, 43.8, 60.2], "name": "The Weeknd", "rank": 107, "score": 47.9, "slug": "the-weeknd"}, {"category": "politician", "history": [47.7, 59.7, 60.0, 35.0, 59.9, 47.6, 46.5, 39.7, 52.7, 48.5, 44.3], "name": "Marine Le Pen", "rank": 108, "score": 47.7, "slug": "marine-le-pen"}, {"category": "actor", "history": [46.4, 41.0, 42.6, 40.6, 45.4, 45.1, 40.2, 43.9, 46.7, 45.0, 37.5], "name": "Anya Taylor-Joy", "rank": 109, "score": 46.4, "slug": "anya-taylor-joy"}, {"category": "creator", "history": [45.5, 44.8, 39.3, 44.6, 82.9, 56.5, 44.3, 45.2, 59.9, 36.8, 50.3], "name": "Sonam Wangchuk", "rank": 110, "score": 45.5, "slug": "sonam-wangchuk"}, {"category": "creator", "history": [45.0, 44.6, 45.2, 51.9, 42.3, 46.4, 49.0, 55.3, 46.1, 57.1, 51.8], "name": "Addison Rae", "rank": 111, "score": 45.0, "slug": "addison-rae"}, {"category": "creator", "history": [45.0, 49.8, 45.8, 53.4, 35.4, 41.1, 58.6, 51.2, 58.9, 41.1, 46.7], "name": "Emma Chamberlain", "rank": 112, "score": 45.0, "slug": "emma-chamberlain"}, {"category": "actor", "history": [44.7, 52.6, 51.1, 57.6, 40.4, 54.8, 53.7, 49.8, 54.1, 58.2, 52.6], "name": "Jason Momoa", "rank": 113, "score": 44.7, "slug": "jason-momoa"}, {"category": "actor", "history": [43.6, 54.5, 52.1, 50.6, 56.9, 46.9, 43.9, 55.9, 48.6, 51.2, 55.1], "name": "Jenna Ortega", "rank": 114, "score": 43.6, "slug": "jenna-ortega"}, {"category": "politician", "history": [43.4, 78.5, null, null, null, null, null, null, null, null, null], "name": "Fl\u00e1vio Bolsonaro", "rank": 115, "score": 43.4, "slug": "flavio-bolsonaro"}, {"category": "athlete", "history": [43.4, 45.6, 53.7, 57.5, 59.3, 47.1, 59.0, 42.9, 54.1, 47.9, 67.4], "name": "Coco Gauff", "rank": 116, "score": 43.4, "slug": "coco-gauff"}, {"category": "creator", "history": [41.6, 37.2, 45.3, 38.0, 32.9, 44.9, 40.3, 45.7, 46.0, 30.9, 42.3], "name": "PewDiePie", "rank": 117, "score": 41.6, "slug": "pewdiepie"}, {"category": "other", "history": [40.8, 73.7, null, null, null, null, null, null, null, null, null], "name": "Christa Pike", "rank": 118, "score": 40.8, "slug": "christa-pike"}, {"category": "business", "history": [40.8, 46.0, 55.3, 51.1, 55.1, 51.3, 56.8, 40.7, 57.5, 40.7, 54.4], "name": "Bernard Arnault", "rank": 119, "score": 40.8, "slug": "bernard-arnault"}, {"category": "politician", "history": [39.9, 40.8, 56.8, 31.0, 31.6, 54.0, 33.5, 43.7, 50.0, 42.1, 46.4], "name": "Olaf Scholz", "rank": 120, "score": 39.9, "slug": "olaf-scholz"}, {"category": "politician", "history": [39.6, 37.9, 40.2, 26.1, 44.7, 39.0, 27.3, 43.2, 29.4, 45.7, 40.4], "name": "Mike Johnson", "rank": 121, "score": 39.6, "slug": "mike-johnson"}, {"category": "politician", "history": [38.8, 33.4, 43.5, 38.9, 44.0, 44.6, 38.0, 38.9, 48.1, 29.4, 46.1], "name": "Rishi Sunak", "rank": 122, "score": 38.8, "slug": "rishi-sunak"}, {"category": "athlete", "history": [38.7, 51.6, 47.0, 46.6, 60.4, 53.3, 59.1, 44.5, 51.5, 48.6, 48.3], "name": "Bukayo Saka", "rank": 123, "score": 38.7, "slug": "bukayo-saka"}, {"category": "athlete", "history": [38.1, 32.9, 48.8, 35.6, 47.3, 42.7, 41.0, 44.0, 25.3, 32.6, 53.9], "name": "Naomi Osaka", "rank": 124, "score": 38.1, "slug": "naomi-osaka"}, {"category": "actor", "history": [38.0, 36.5, 39.3, 42.9, 43.7, 41.1, 39.2, 39.5, 41.6, 36.7, 38.0], "name": "Tom Holland", "rank": 125, "score": 38.0, "slug": "tom-holland"}, {"category": "musician", "history": [36.6, 37.4, 52.9, 38.9, 46.3, 51.7, 46.7, 47.5, 39.7, 75.6, 57.8], "name": "Bad Bunny", "rank": 126, "score": 36.6, "slug": "bad-bunny"}, {"category": "actor", "history": [36.0, 35.2, 34.4, 36.5, 36.8, 36.1, 37.5, 38.1, 39.0, 38.0, 40.6], "name": "Priyanka Chopra", "rank": 127, "score": 36.0, "slug": "priyanka-chopra"}, {"category": "actor", "history": [34.5, 41.3, 51.6, 33.8, 36.6, 37.0, 41.1, 45.0, 40.5, 44.6, 42.2], "name": "Sydney Sweeney", "rank": 128, "score": 34.5, "slug": "sydney-sweeney"}, {"category": "business", "history": [34.5, 30.9, 46.5, 24.6, 38.2, 33.5, 45.6, 41.3, 41.8, 25.6, 44.6], "name": "Taylor Lorenz", "rank": 129, "score": 34.5, "slug": "taylor-lorenz"}, {"category": "creator", "history": [32.3, 45.2, 45.1, 40.7, 56.0, 56.4, 35.9, 47.1, 37.4, 43.1, 48.0], "name": "Kai Cenat", "rank": 130, "score": 32.3, "slug": "kai-cenat"}, {"category": "creator", "history": [29.7, 31.0, 19.4, 26.2, 36.2, 33.9, 32.7, 31.6, 37.8, 23.5, 44.6], "name": "Khaby Lame", "rank": 131, "score": 29.7, "slug": "khaby-lame"}, {"category": "musician", "history": [21.5, 31.9, 45.2, 29.7, 30.0, 40.2, 22.3, 38.3, 39.0, 34.6, 30.9], "name": "Ice Spice", "rank": 132, "score": 21.5, "slug": "ice-spice"}, {"category": "creator", "history": [20.4, 20.9, 20.2, 20.1, 19.9, 20.4, 21.8, 20.1, 18.6, 20.6, 20.3], "name": "Charli D\u0027Amelio", "rank": 133, "score": 20.4, "slug": "charli-damelio"}]}</script>
+<script src="/static/js/whos-more-famous.js?v=1" defer></script>
+
+    </main>
+
+    <footer class="teletext-footer">
+        <p>Updated monthly. Rankings are data-driven, not editorial.</p>
+    </footer>
+</body>
+</html>

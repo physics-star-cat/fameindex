@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+{% block description %}{{ page_description }}{% endblock %}
+{% block canonical %}https://fameindex.net/whos-more-famous{% endblock %}
+{% block og_title %}{{ page_title }}{% endblock %}
+{% block og_description %}{{ page_description }}{% endblock %}
+{% block og_url %}https://fameindex.net/whos-more-famous{% endblock %}
+{% block tw_title %}{{ page_title }}{% endblock %}
+{% block tw_description %}{{ page_description }}{% endblock %}
+
+{% block timestamp %}{{ week|period_long }}{% endblock %}
+
+{% block content %}
+<article class="more-famous">
+    <h1>WHO'S MORE FAMOUS?</h1>
+    <p class="lead">Guess which of two famous people got more attention in {{ week|period_long }}, or pick any two and compare them. Answers come from the monthly fame scores of {{ people|length }} public figures.</p>
+
+    <section class="mf-game" id="game" hidden>
+        <h2>PLAY</h2>
+        <p id="game-prompt" aria-live="polite">Who's more famous?</p>
+        <div class="mf-cards">
+            <button type="button" class="mf-card" id="card-0"></button>
+            <span class="mf-vs">V</span>
+            <button type="button" class="mf-card" id="card-1"></button>
+        </div>
+        <p class="mf-status">STREAK <span id="streak">0</span> &nbsp; BEST <span id="best">0</span>
+            <button type="button" class="mf-button" id="next" hidden>NEXT PAIR &#9658;</button></p>
+    </section>
+
+    <section class="mf-compare" id="compare">
+        <h2>COMPARE TWO PEOPLE</h2>
+        <form id="compare-form" class="mf-form" hidden>
+            <label>FIRST <select id="pick-a"></select></label>
+            <label>SECOND <select id="pick-b"></select></label>
+        </form>
+        <div id="compare-result" aria-live="polite"></div>
+        <noscript><p>Choosing your own pair needs JavaScript. The match-ups below work without it.</p></noscript>
+    </section>
+
+    {% if matchups %}
+    <section class="mf-matchups">
+        <h2>POPULAR MATCH-UPS</h2>
+        <table>
+            <thead><tr><th>MORE FAMOUS</th><th>SCORE</th><th>LESS FAMOUS</th><th>SCORE</th></tr></thead>
+            <tbody>
+                {% for win, lose in matchups %}
+                <tr>
+                    <td class="win"><a href="/person/{{ win.slug }}">{{ win.name }}</a></td>
+                    <td>{{ win.score }}</td>
+                    <td><a href="/person/{{ lose.slug }}">{{ lose.name }}</a></td>
+                    <td>{{ lose.score }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+    {% endif %}
+
+    <section>
+        <h2>HOW IT'S DECIDED</h2>
+        <p>Each person gets a monthly score built from search interest, news, social buzz, creative work and awards. The higher score wins. It measures attention this month, not lifetime fame, so results change. <a href="/methodology">How fame is measured</a>. <a href="/">Full fame rankings</a>.</p>
+    </section>
+</article>
+<script type="application/json" id="fame-data">{{ {"month": week|period_long, "months": months, "people": people}|tojson }}</script>
+<script src="/static/js/whos-more-famous.js?v=1" defer></script>
+{% endblock %}

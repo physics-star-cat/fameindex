@@ -338,3 +338,28 @@ class TestMainHeading:
         assert self._h1s(generate_mod.build_category_page("2026-M09", "actor")) == ["MOST FAMOUS ACTORS"]
         assert self._h1s(generate_mod.build_region_page("2026-M09", "uk")) == ["MOST FAMOUS PEOPLE IN THE UK"]
         assert len(self._h1s(build_ranking_page("2026-M09"))) == 1
+
+
+class TestComparePage:
+    @patch("site_build_generate.get_all_scored_weeks")
+    @patch("site_build_generate.get_scores_for_week")
+    def test_data_and_matchups(self, mock_scores, mock_weeks):
+        mock_weeks.return_value = ["2026-W13", "2026-M09", "2026-M08"]
+        mock_scores.return_value = [
+            _mock_score(1, "Lionel </script> Messi", "lionel-messi", 80.0, 1),
+            _mock_score(2, "Cristiano Ronaldo", "cristiano-ronaldo", 70.0, 2),
+        ]
+        html = generate_mod.build_compare_page("2026-M09")
+        start = html.index('id="fame-data">') + len('id="fame-data">')
+        data = json.loads(html[start:html.index("</script>", start)])
+        assert data["months"] == ["Sep-2026", "Aug-2026"]  # weekly periods left out
+        assert [p["history"] for p in data["people"]] == [[80.0, 80.0], [70.0, 70.0]]
+        # The higher score is listed as the winner, whatever order MATCHUPS has.
+        table = html[html.index("POPULAR MATCH-UPS"):]
+        assert table.index("lionel-messi") < table.index("cristiano-ronaldo")
+        assert "dim_search" not in html
+
+    @patch("site_build_generate.get_scores_for_week")
+    def test_needs_two_people(self, mock_scores):
+        mock_scores.return_value = [_mock_score(1, "Alice", "alice", 85.0, 1)]
+        assert generate_mod.build_compare_page("2026-M09") == ""

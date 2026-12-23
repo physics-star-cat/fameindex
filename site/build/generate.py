@@ -103,6 +103,7 @@ def _mark_thin(path: str, rankings: list) -> bool:
     return False
 
 
+PAGE_COMPARE = 150
 PAGE_PERSON_BASE = 200
 PAGE_WEEK_BASE = 300
 PAGE_BLOG_BASE = 400
@@ -302,6 +303,11 @@ def build_site(week: str) -> None:
         if blog_html:
             _write_page(f"blog/{post.week}/index.html", blog_html)
 
+    # Build the Who's More Famous? page
+    compare_html = build_compare_page(week)
+    if compare_html:
+        _write_page("whos-more-famous/index.html", compare_html)
+
     # Build methodology page
     methodology_html = build_methodology_page()
     _write_page("methodology/index.html", methodology_html)
@@ -310,15 +316,16 @@ def build_site(week: str) -> None:
     about_html = build_about_page()
     _write_page("about/index.html", about_html)
 
-    # Build previous week pages (last 12 weeks)
+    # Build every earlier period. The picker lists them all, so capping this
+    # left January 2026 linked from every page and missing.
     all_weeks = get_all_scored_weeks()
-    for w in all_weeks[:12]:
+    for w in all_weeks:
         if w != week:  # already built current period
             wk_html = build_week_page(w)
             _write_page(period_path(w), wk_html)
 
     # Generate sitemap and robots.txt
-    build_sitemap(week, persons, posts, all_weeks[:12])
+    build_sitemap(week, persons, posts, all_weeks)
 
 
 def build_ranking_page(week: str) -> str:
@@ -345,10 +352,14 @@ def build_ranking_page(week: str) -> str:
         site_schema=website_schema(),
         page_number=PAGE_HOME,
         page_heading="The World's Most Famous People",
-        page_title=f"Who's Most Famous? Monthly League Table, {month}",
+        lead=(
+            f"Global fame rankings for {month}: the top {len(rankings)} people by "
+            "fame score, from search, news, social and Wikipedia data."
+        ),
+        page_title=f"Who's Most Famous? Global Fame Rankings, {month}",
         page_description=(
-            "A monthly league table of the world's most famous people, ranked "
-            "by real data: search volume, social buzz, news coverage and "
+            "Fame rankings of the world's most famous people, scored monthly "
+            "on real data: search volume, social buzz, news coverage and "
             "Wikipedia traffic."
         ),
         canonical_path="/",
@@ -486,12 +497,12 @@ def build_person_page(person_id: int, page_num: int = PAGE_PERSON_BASE) -> str:
     month = period_long(latest.week)
     name = person_data["name"]
     description = (
-        f"{name}'s fame rank for {month} and whether they're more or less "
+        f"{name}'s fame score and rank for {month}, and whether they're more or less "
         "famous than last month, from search, social, news and Wikipedia data."
     )
     if len(description) > 155:
         description = (
-            f"{name}'s fame rank for {month} and whether they're more or less "
+            f"{name}'s fame score and rank for {month}, and whether they're more or less "
             "famous than last month."
         )
 
@@ -499,8 +510,75 @@ def build_person_page(person_id: int, page_num: int = PAGE_PERSON_BASE) -> str:
         person=person_data,
         person_schema=schema,
         page_number=page_num,
-        page_title=f"{name}: Fame Rank and Trend, {month}",
+        page_title=_fit(f"{name}: Fame Score and Rank, {month}", f"{name}: Fame Score, {month}"),
+        lead=(
+            f"{name}'s fame score for {month} is {person_data['score']}, "
+            f"ranked #{person_data['rank']} of {len(get_scores_for_week(latest.week))} "
+            "in the Fame Index."
+        ),
         page_description=description,
+    )
+
+
+# Pairs people actually argue about. Any pair with someone unscored this month
+# is skipped, so the list can go stale without breaking the page.
+MATCHUPS = [
+    ("cristiano-ronaldo", "lionel-messi"),
+    ("taylor-swift", "beyonce"),
+    ("elon-musk", "donald-trump"),
+    ("mrbeast", "cristiano-ronaldo"),
+    ("rihanna", "neymar"),
+    ("drake", "kendrick-lamar"),
+    ("mrbeast", "ishowspeed"),
+    ("kim-kardashian", "kylie-jenner"),
+    ("lebron-james", "stephen-curry"),
+    ("ksi", "logan-paul"),
+]
+
+
+def build_compare_page(week: str) -> str:
+    """Generate the Who's More Famous? page: guessing game plus comparison."""
+    scores = sorted(get_scores_for_week(week), key=lambda sc: sc.rank or 0)
+    if len(scores) < 2:
+        return ""
+
+    months = [w for w in get_all_scored_weeks() if "-M" in w and w <= week]
+    months = sorted(months, reverse=True)[:12]
+    history = {
+        m: {sc.person_id: round(sc.fame_score, 1) for sc in get_scores_for_week(m)}
+        for m in months
+    }
+    people = [
+        {
+            "name": sc.person.name,
+            "slug": sc.person.slug,
+            "category": sc.person.category,
+            "score": round(sc.fame_score, 1),
+            "rank": sc.rank or 0,
+            "history": [history[m].get(sc.person_id) for m in months],
+        }
+        for sc in scores
+    ]
+
+    by_slug = {p["slug"]: p for p in people}
+    matchups = []
+    for a, b in MATCHUPS:
+        if a in by_slug and b in by_slug and by_slug[a]["score"] != by_slug[b]["score"]:
+            matchups.append(sorted((by_slug[a], by_slug[b]), key=lambda p: -p["score"]))
+
+    env = _get_env()
+    label = env.filters["period_label"]
+    return env.get_template("whos_more_famous.html").render(
+        week=week,
+        people=people,
+        months=[label(m) for m in months],
+        matchups=matchups,
+        page_number=PAGE_COMPARE,
+        page_title="Who's More Famous? Play the Game or Compare Two People",
+        page_description=(
+            "Guess who's more famous, or compare any two celebrities by fame score. "
+            "Free game using real monthly search, news and social data."
+        ),
     )
 
 
@@ -685,6 +763,8 @@ def build_sitemap(week: str, persons: list, posts: list, weeks: list) -> None:
         if f"/category/{category}" not in _THIN_PAGES:
             urls.append(_sitemap_url(f"/category/{category}", today, "monthly", "0.8"))
 
+    urls.append(_sitemap_url("/whos-more-famous", today, "monthly", "0.9"))
+
     # Methodology page
     urls.append(_sitemap_url("/methodology", today, "monthly", "0.7"))
     urls.append(_sitemap_url("/about", today, "monthly", "0.5"))
@@ -754,6 +834,7 @@ The Fame Index ranks public figures by measurable attention signals across five 
 ## Key Pages
 
 - [This Week's Rankings](https://fameindex.net/): Top 100 public figures ranked by fame score
+- [Who's More Famous?](https://fameindex.net/whos-more-famous): Guessing game, and a comparison of any two ranked people
 - [Methodology](https://fameindex.net/methodology): How the Fame Index measures fame — five dimensions, ten data sources, one monthly score
 - [About](https://fameindex.net/about): Background, data sources, and contact
 

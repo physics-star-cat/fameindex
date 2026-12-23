@@ -7,6 +7,7 @@ The Fame Index ranks public figures by measurable attention signals across five 
 ## Key Pages
 
 - [This Week's Rankings](https://fameindex.net/): Top 100 public figures ranked by fame score
+- [Who's More Famous?](https://fameindex.net/whos-more-famous): Guessing game, and a comparison of any two ranked people
 - [Methodology](https://fameindex.net/methodology): How the Fame Index measures fame — five dimensions, ten data sources, one monthly score
 - [About](https://fameindex.net/about): Background, data sources, and contact
 

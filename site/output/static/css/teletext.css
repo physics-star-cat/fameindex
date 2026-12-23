@@ -95,6 +95,7 @@ body.teletext {
     color: var(--yellow);
     text-decoration: none;
     margin-right: 2rem;
+    white-space: nowrap;
     text-transform: uppercase;
     font-size: 0.875rem;
     font-weight: bold;
@@ -443,4 +444,172 @@ body.teletext .person-profile .history td a:hover {
 
 @media (max-width: 480px) {
     .period-picker > summary { padding: 0.15rem 0.4rem; font-size: 0.85rem; }
+}
+
+/* Lead sentence under a page heading */
+.lead {
+    margin-bottom: 1rem;
+}
+
+.lead a,
+.more-famous a,
+.person-compare a {
+    color: var(--yellow);
+}
+
+/* Who's More Famous? */
+.more-famous section {
+    margin-bottom: 1.5rem;
+}
+
+.more-famous h2 {
+    color: var(--pink);
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.mf-cards {
+    display: flex;
+    align-items: stretch;
+    gap: 0.5rem;
+    margin: 0.5rem 0;
+}
+
+.mf-vs {
+    align-self: center;
+    color: var(--yellow);
+    font-weight: bold;
+}
+
+.mf-card {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 7rem;
+    padding: 0.5rem;
+    background: var(--blue);
+    color: var(--text);
+    border: 2px solid var(--cyan);
+    border-radius: 0;
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.mf-card:hover:enabled,
+.mf-card:focus-visible {
+    border-color: var(--yellow);
+    outline: none;
+}
+
+.mf-card:disabled {
+    cursor: default;
+    color: var(--text);
+}
+
+.mf-card.win {
+    background: #006600;
+    border-color: var(--green);
+}
+
+.mf-card.lose {
+    background: #660000;
+    border-color: var(--red);
+}
+
+.mf-name,
+.mf-detail {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.mf-name {
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.mf-detail {
+    margin-top: 0.5rem;
+    color: var(--yellow);
+}
+
+.mf-status {
+    min-height: 2.5rem;
+    color: var(--cyan);
+}
+
+.mf-button {
+    margin-left: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    background: var(--yellow);
+    color: var(--bg);
+    border: 0;
+    border-radius: 0;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.mf-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    color: var(--cyan);
+}
+
+/* The browser's own [hidden] rule loses to display: grid above. */
+.mf-form[hidden] {
+    display: none;
+}
+
+.mf-form select {
+    display: block;
+    width: 100%;
+    padding: 0.4rem;
+    background: var(--bg);
+    color: var(--yellow);
+    border: 2px solid var(--cyan);
+    border-radius: 0;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.mf-verdict {
+    color: var(--yellow);
+    font-size: 1.125rem;
+    font-weight: bold;
+}
+
+.more-famous table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.5rem;
+}
+
+.more-famous th,
+.more-famous td {
+    padding: 0.25rem 0.5rem;
+    text-align: left;
+}
+
+.more-famous th {
+    color: var(--cyan);
+}
+
+.more-famous tbody th {
+    white-space: nowrap;
+}
+
+.more-famous td a {
+    color: var(--text);
+}
+
+.more-famous td.win,
+.more-famous td.win a {
+    color: var(--green);
+}
+
+.person-compare {
+    margin-bottom: 1.5rem;
 }
