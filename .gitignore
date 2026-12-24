@@ -30,3 +30,7 @@ Thumbs.db
 # Claude
 .claude/
 logs/
+
+# Amplify artefact (scripts/amplify_artifact.py)
+amplify-out/
+amplify-rules.json

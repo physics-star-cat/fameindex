@@ -1,0 +1,11 @@
+version: 1
+frontend:
+  phases:
+    build:
+      commands:
+        - python3 scripts/amplify_artifact.py
+        - aws amplify update-app --app-id "$AWS_APP_ID" --region us-east-1 --custom-rules file://amplify-rules.json --query 'length(app.customRules)' --output text
+  artifacts:
+    baseDirectory: amplify-out
+    files:
+      - '**/*'
