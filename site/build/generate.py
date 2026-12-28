@@ -836,6 +836,9 @@ def build_sitemap(week: str, persons: list, posts: list, weeks: list) -> None:
     )
     _write_page("robots.txt", robots)
 
+    # ads.txt: authorises Google AdSense to sell this site's ad space.
+    _write_page("ads.txt", "google.com, pub-4285039921666439, DIRECT, f08c47fec0942fa0\n")
+
     # IndexNow key file (https://www.indexnow.org/). The key is public by design;
     # webmon/indexnow_submit.py pings Bing/Yandex/Seznam/Naver with changed URLs.
     _write_page(f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY + "\n")
