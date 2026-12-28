@@ -331,6 +331,8 @@ def build_site(week: str) -> None:
     # Build about page
     about_html = build_about_page()
     _write_page("about/index.html", about_html)
+    for name in ("privacy", "contact"):
+        _write_page(f"{name}/index.html", build_static_page(name))
 
     # Build every earlier period. The picker lists them all, so capping this
     # left January 2026 linked from every page and missing.
@@ -751,6 +753,11 @@ def build_about_page() -> str:
     return template.render(page_number=PAGE_ABOUT)
 
 
+def build_static_page(name: str) -> str:
+    """Generate a page that is all template: privacy, contact."""
+    return _get_env().get_template(f"{name}.html").render(page_number=PAGE_ABOUT)
+
+
 SITE_URL = "https://fameindex.net"
 INDEXNOW_KEY = "369fad675776cd055a4d7aac1e787e4d"
 
@@ -784,6 +791,8 @@ def build_sitemap(week: str, persons: list, posts: list, weeks: list) -> None:
     # Methodology page
     urls.append(_sitemap_url("/methodology", today, "monthly", "0.7"))
     urls.append(_sitemap_url("/about", today, "monthly", "0.5"))
+    urls.append(_sitemap_url("/contact", today, "yearly", "0.3"))
+    urls.append(_sitemap_url("/privacy", today, "yearly", "0.3"))
 
     # Region pages (skip "global" — homepage serves as global ranking)
     for region in PAGE_REGIONS:
