@@ -49,6 +49,14 @@
         </div>
     </div>
 
+    {% if reading %}
+    <section class="reading">
+        <h3>{{ person.name|upper }} IN {{ reading_month|upper }}</h3>
+        {% for para in reading %}
+        <p style="margin:0.6em 0;">{{ para|safe }}</p>
+        {% endfor %}
+    </section>
+    {% endif %}
     <p class="person-compare"><a href="/whos-more-famous#{{ person.slug }}">Is {{ person.name }} more famous than…? Compare &#9658;</a></p>
 
     <section class="history">

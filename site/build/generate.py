@@ -17,6 +17,7 @@ import os
 import re
 
 from jinja2 import Environment, FileSystemLoader
+from markupsafe import escape
 
 
 def _strip_html(text: str) -> str:
@@ -467,6 +468,68 @@ def build_region_page(week: str, region: str) -> str:
     )
 
 
+DIMENSIONS = [
+    ("dim_search", "search interest"), ("dim_news", "news presence"), ("dim_social", "social buzz"),
+    ("dim_cultural", "cultural output"), ("dim_institutional", "institutional recognition"),
+]
+
+
+def person_reading(history, field) -> list:
+    """The latest period in sentences, for one person: standing in the list and in their own
+    category, the change since the period before, the five dimensions, their own best month on
+    record, and who sits either side. `history` is newest first; `field` is everyone scored in
+    the latest period. The page used to show the numbers and no reading of them."""
+    latest = history[0]
+    esc = lambda v: str(escape(v or ""))      # the paragraphs are rendered unescaped, for their links
+    name, month = esc(latest.person.name), period_long(latest.week)
+    field = sorted((sc for sc in field if sc.rank), key=lambda sc: sc.rank)
+    peers = [sc for sc in field if sc.person.category == latest.person.category]
+    out = []
+    first = f"In {month}, {name} ranked #{latest.rank} of the {len(field)} people in the Fame Index, with a score of {latest.fame_score:.1f} out of 100."
+    if len(peers) > 1 and (latest.person.category or "other") != "other":
+        place = 1 + sum(1 for sc in peers if sc.rank < latest.rank)
+        first += f" Among the {len(peers)} people listed under {esc(latest.person.category)}, that is #{place}."
+    out.append(first)
+
+    if len(history) > 1:
+        prev = history[1]
+        diff = latest.fame_score - prev.fame_score
+        moved = "unchanged" if abs(diff) < 0.05 else f"{'up' if diff > 0 else 'down'} {abs(diff):.1f} points"
+        line = f"The score is {moved} on {period_long(prev.week)}"
+        if prev.rank and latest.rank:
+            step = prev.rank - latest.rank
+            line += (", and the rank is the same." if step == 0 else
+                     f", and the rank moved {'up' if step > 0 else 'down'} {abs(step)} place{'s' if abs(step) != 1 else ''}, from #{prev.rank}.")
+        else:
+            line += "."
+        if len(history) > 2:
+            best = max(history, key=lambda sc: sc.fame_score)
+            low = min(history, key=lambda sc: sc.fame_score)
+            line += (f" Across the {len(history)} periods on record, the highest score was {best.fame_score:.1f} ({period_long(best.week)})"
+                     f" and the lowest {low.fame_score:.1f} ({period_long(low.week)}).")
+        out.append(line)
+    else:
+        out.append(f"{month} is the first period in which {name} has a score, so there is no earlier figure to compare with.")
+
+    dims = [(label, getattr(latest, attr)) for attr, label in DIMENSIONS if getattr(latest, attr, 0)]
+    if len(dims) >= 2:
+        dims.sort(key=lambda d: -d[1])
+        out.append(f"Of the five things the score measures, {name} is strongest on {dims[0][0]} ({dims[0][1]:.0f} out of 100) "
+                   f"and weakest on {dims[-1][0]} ({dims[-1][1]:.0f}). "
+                   'What each of the five covers is set out in <a href="/methodology">the methodology</a>.')
+
+    by_rank = {sc.rank: sc for sc in field}
+    near = []
+    for step, word in ((-1, "above"), (1, "below")):
+        other = by_rank.get(latest.rank + step) if latest.rank else None
+        if other:
+            near.append(f'one place {word} is <a href="/person/{other.person.slug}">{esc(other.person.name)}</a> on {other.fame_score:.1f}')
+    if near:
+        text = " and ".join(near)
+        out.append(text[0].upper() + text[1:] + ".")
+    return out
+
+
 def build_person_page(person_id: int, page_num: int = PAGE_PERSON_BASE) -> str:
     """
     Generate an individual person's profile page.
@@ -535,6 +598,8 @@ def build_person_page(person_id: int, page_num: int = PAGE_PERSON_BASE) -> str:
             "in the Fame Index."
         ),
         page_description=description,
+        reading=person_reading(history, get_scores_for_week(latest.week)),
+        reading_month=month,
     )
 
 
