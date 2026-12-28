@@ -51,7 +51,7 @@
 
     {% if reading %}
     <section class="reading">
-        <h3>{{ person.name|upper }} IN {{ reading_month|upper }}</h3>
+        <h2 class="section-heading">{{ person.name|upper }} IN {{ reading_month|upper }}</h2>
         {% for para in reading %}
         <p style="margin:0.6em 0;">{{ para|safe }}</p>
         {% endfor %}
@@ -60,7 +60,7 @@
     <p class="person-compare"><a href="/whos-more-famous#{{ person.slug }}">Is {{ person.name }} more famous than…? Compare &#9658;</a></p>
 
     <section class="history">
-        <h3>RECENT MONTHS</h3>
+        <h2 class="section-heading">RECENT MONTHS</h2>
         <table>
             <thead>
                 <tr>

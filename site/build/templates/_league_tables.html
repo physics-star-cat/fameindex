@@ -1,0 +1,6 @@
+{# Every category and region table in the sitemap, so none depends on the top menu for a link. #}
+{% if league_tables %}
+<nav class="league-tables" aria-label="Tables by category and region">
+    <p>{{ league_month }} tables: {% for t in league_tables %}<a href="{{ t.path }}">{{ t.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+</nav>
+{% endif %}

@@ -21,7 +21,7 @@
         <span class="post-date">{{ post.period_label }}</span>
     </div>
     <div class="post-content">
-        {{ post.content|safe }}
+        {{ post.html|safe }}
     </div>
     <nav class="post-nav">
         {% if post.previous_week %}

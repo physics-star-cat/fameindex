@@ -383,3 +383,91 @@ class TestHeaderMonth:
         assert "Previous months" in header
         assert ">Dec 2026</div>" in header
         assert header.count("Nov-2026") == 1
+
+
+def _person(name, slug, active=True):
+    person = MagicMock()
+    person.name, person.slug, person.active = name, slug, active
+    return person
+
+
+class TestLeagueTableLinks:
+    """Every category and region table in the sitemap needs a link on the site."""
+
+    RANKINGS = (
+        [{"category": "business", "region": "asia"}] * 3
+        + [{"category": "royal", "region": "global"}] * 2
+        + [{"category": "actor", "region": "global"}] * 3
+    )
+
+    def test_thin_and_global_tables_are_left_out(self):
+        paths = [t["path"] for t in generate_mod.league_table_links(self.RANKINGS)]
+        assert paths == ["/category/actor", "/category/business", "/region/asia"]
+
+    def test_every_table_has_a_label(self):
+        keys = set(generate_mod.PAGE_CATEGORIES) | set(generate_mod.PAGE_REGIONS) - {"global"}
+        assert keys == set(generate_mod.TABLE_LABELS)
+
+    @patch("site_build_generate.get_all_scored_weeks", return_value=["2026-M09"])
+    @patch("site_build_generate.biggest_movers", return_value={"climbers": [], "fallers": []})
+    @patch("site_build_generate.get_scores_for_week")
+    def test_home_and_month_pages_carry_the_row(self, mock_scores, _movers, _weeks):
+        mock_scores.return_value = [_mock_score(1, "Alice", "alice", 85.0, 1)]
+        with patch.dict(generate_mod._PERIOD_CONTEXT, {
+                "league_tables": generate_mod.league_table_links(self.RANKINGS),
+                "league_month": "September 2026"}):
+            for html in (build_ranking_page("2026-M09"), build_week_page("2026-M09")):
+                assert '<a href="/category/business">Business</a>' in html
+                assert '<a href="/region/asia">Asia</a>' in html
+
+
+class TestPostHtml:
+    def test_first_mention_links_and_later_ones_do_not(self):
+        html = generate_mod.post_html(
+            "<h3>Alice Wins</h3>\n<p>Alice (80), ahead of Alice Smith.</p><li>Alice up 3.</li>",
+            [_person("Alice", "alice"), _person("Alice Smith", "alice-smith")])
+        assert html == (
+            '<h2>Alice Wins</h2>\n<p><a href="/person/alice">Alice</a> (80), ahead of '
+            '<a href="/person/alice-smith">Alice Smith</a>.</p><li>Alice up 3.</li>')
+
+    def test_part_of_a_word_or_an_existing_link_is_left_alone(self):
+        text = '<p>Dramas and <a href="/x">Drama</a></p>'
+        assert generate_mod.post_html(text, [_person("Drama", "drama")]) == text
+
+    @patch("site_build_generate.get_all_blog_posts", return_value=[])
+    @patch("site_build_generate.get_scores_for_week")
+    @patch("site_build_generate.get_blog_post")
+    def test_people_without_a_page_are_not_linked(self, mock_post, mock_scores, _all):
+        mock_post.return_value = MagicMock(
+            title="T", week="2026-M09", content="<p>Alice and Bob.</p>")
+        mock_scores.return_value = [
+            _mock_score(1, "Alice", "alice", 85.0, 1), _mock_score(2, "Bob", "bob", 72.0, 2)]
+        mock_scores.return_value[1].person.active = False
+        html = build_blog_page("2026-M09")
+        assert '<a href="/person/alice">Alice</a> and Bob.' in html
+
+
+class TestHeadingLevels:
+    """No page jumps a heading level, e.g. from h1 to h3."""
+
+    @patch("site_build_generate.get_all_scored_weeks", return_value=["2026-M09"])
+    @patch("site_build_generate.biggest_movers", return_value={"climbers": [], "fallers": []})
+    @patch("site_build_generate.get_scores_for_week")
+    @patch("site_build_generate.get_person_history")
+    def test_no_level_is_skipped(self, mock_history, mock_scores, _movers, _weeks):
+        import re
+        mock_history.return_value = mock_scores.return_value = [
+            _mock_score(1, "Alice", "alice", 85.0, 1, week="2026-M09")]
+        pages = {
+            "person": build_person_page(1),
+            "month": build_week_page("2026-M09"),
+            "home": build_ranking_page("2026-M09"),
+            "methodology": generate_mod.build_methodology_page(),
+            "about": generate_mod.build_about_page(),
+            "contact": generate_mod.build_static_page("contact"),
+            "privacy": generate_mod.build_static_page("privacy"),
+        }
+        for name, html in pages.items():
+            levels = [int(n) for n in re.findall(r"<h([1-6])\b", html)]
+            assert levels[0] == 1 and len(levels) > 1, name
+            assert all(b <= a + 1 for a, b in zip(levels, levels[1:])), (name, levels)

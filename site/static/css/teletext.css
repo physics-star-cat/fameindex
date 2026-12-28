@@ -114,6 +114,21 @@ body.teletext {
     margin-bottom: 0.5rem;
 }
 
+/* Headings inside a page keep the size they had as h3 and h4. */
+.section-heading,
+.post-content h2 {
+    font-size: 1.17em;
+}
+
+.sub-heading {
+    font-size: 1em;
+}
+
+/* Row of links to the category and region tables */
+.league-tables {
+    margin-bottom: 1rem;
+}
+
 /* Ranking table */
 .ranking-table h2 {
     color: var(--cyan);
@@ -449,6 +464,8 @@ body.teletext .person-profile .history td a:hover {
 }
 
 .lead a,
+.league-tables a,
+.post-content a,
 .more-famous a,
 .person-compare a {
     color: var(--yellow);

@@ -104,6 +104,33 @@ def _mark_thin(path: str, rankings: list) -> bool:
     return False
 
 
+# Link text for the category and region tables; the first four match the top menu.
+TABLE_LABELS = {
+    "musician": "Music", "actor": "Film/TV", "athlete": "Sport",
+    "politician": "Politics", "business": "Business", "creator": "Creators",
+    "royal": "Royals", "other": "Other",
+    "us": "US", "uk": "UK", "eu": "EU", "asia": "Asia", "canada": "Canada",
+}
+
+
+def league_table_links(rankings: list[dict]) -> list[dict]:
+    """
+    Links to every category and region table worth listing this month.
+
+    Same size rule as _mark_thin, so the row and the sitemap name the same
+    pages. The global region is left out: its canonical is the homepage.
+    """
+    links = []
+    for folder, keys in (("category", PAGE_CATEGORIES),
+                         ("region", PAGE_REGIONS)):
+        for key in keys:
+            if key == "global":
+                continue
+            if sum(1 for r in rankings if r.get(folder) == key) >= MIN_TABLE_SIZE:
+                links.append({"path": f"/{folder}/{key}", "label": TABLE_LABELS[key]})
+    return links
+
+
 PAGE_COMPARE = 150
 PAGE_PERSON_BASE = 200
 PAGE_WEEK_BASE = 300
@@ -112,7 +139,9 @@ PAGE_BLOG_BASE = 400
 
 # Context injected into every template so the quarter picker renders on all
 # pages without threading it through each render() call individually.
-_PERIOD_CONTEXT: dict = {"all_periods": [], "update_month": ""}
+_PERIOD_CONTEXT: dict = {
+    "all_periods": [], "update_month": "", "league_tables": [], "league_month": "",
+}
 
 
 def set_period_context(current: str, all_periods: list[str]) -> None:
@@ -267,6 +296,8 @@ def build_site(week: str) -> None:
     # this point would silently omit the picker.
     months = sorted([w for w in get_all_scored_weeks() if "-M" in w], reverse=True)
     set_period_context(week, months)
+    _PERIOD_CONTEXT["league_tables"] = league_table_links(_build_rankings_data(week))
+    _PERIOD_CONTEXT["league_month"] = period_long(week)
 
     # Clean and recreate output directory for a fresh build
     import shutil
@@ -710,6 +741,34 @@ def build_week_page(week: str) -> str:
     )
 
 
+def post_html(content: str, people: list) -> str:
+    """
+    A stored post as its page shows it; the stored text itself is not changed.
+
+    Section headings become h2, since the post title is the h1, and the first
+    mention of each person outside a heading links to their page.
+    """
+    html = re.sub(r"<(/?)h3>", r"<\1h2>", content or "")
+    slugs = {p.name: p.slug for p in people}
+    if not slugs:
+        return html
+    # Longest first, so a name that contains another is matched whole.
+    names = "|".join(re.escape(n) for n in sorted(slugs, key=len, reverse=True))
+    # Headings, existing links and tags are matched first and passed through.
+    pattern = re.compile(
+        rf"<h2>.*?</h2>|<a\b.*?</a>|<[^>]+>|(?<!\w)(?P<name>{names})(?!\w)", re.S)
+    linked = set()
+
+    def link(match):
+        name = match.group("name")
+        if not name or name in linked:
+            return match.group(0)
+        linked.add(name)
+        return f'<a href="/person/{slugs[name]}">{name}</a>'
+
+    return pattern.sub(link, html)
+
+
 def build_blog_page(week: str) -> str:
     """
     Generate a blog post page for a given week.
@@ -750,6 +809,9 @@ def build_blog_page(week: str) -> str:
     post_data = {
         "title": meta["title"],
         "content": post.content,
+        # Only people with a page: inactive ones were scored but have none.
+        "html": post_html(post.content, [
+            sc.person for sc in get_scores_for_week(week) if sc.person.active]),
         "week": week,
         "period_label": period_human(week),
         "date": monday.strftime("%Y-%m-%d"),
