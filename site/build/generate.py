@@ -392,7 +392,7 @@ def build_ranking_page(week: str) -> str:
     template = env.get_template("ranking.html")
 
     rankings = _build_rankings_data(week)[:100]
-    schema = ranking_schema(rankings, week)
+    schema = ranking_schema(rankings, week, path="/")
 
     month = period_long(week)
     return template.render(
@@ -431,7 +431,9 @@ def build_category_page(week: str, category: str) -> str:
     for i, entry in enumerate(rankings, 1):
         entry["rank"] = i
 
-    schema = ranking_schema(rankings, week)
+    schema = ranking_schema(
+        rankings, week, path=f"/category/{category}",
+        heading=f"Most Famous {CATEGORY_PLURALS.get(category, category + 's').title()}")
     page_num = PAGE_CATEGORIES.get(category, 110)
 
     return template.render(
@@ -471,7 +473,11 @@ def build_region_page(week: str, region: str) -> str:
     for i, entry in enumerate(rankings, 1):
         entry["rank"] = i
 
-    schema = ranking_schema(rankings, week)
+    # The global region duplicates the homepage, which is its canonical.
+    canonical_path = "/" if region == "global" else f"/region/{region}"
+    schema = ranking_schema(
+        rankings, week, path=canonical_path,
+        heading=f"Most Famous People in {REGION_NAMES.get(region, region.upper())}")
     page_num = PAGE_REGIONS.get(region, 120)
 
     return template.render(
@@ -494,8 +500,7 @@ def build_region_page(week: str, region: str) -> str:
             f"The {period_long(week)} league table, ranked by search volume, "
             "social buzz, news coverage and Wikipedia traffic."
         ),
-        # The global region duplicates the homepage, which is its canonical.
-        canonical_path="/" if region == "global" else f"/region/{region}",
+        canonical_path=canonical_path,
     )
 
 

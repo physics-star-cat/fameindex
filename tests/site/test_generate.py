@@ -340,6 +340,59 @@ class TestMainHeading:
         assert len(self._h1s(build_ranking_page("2026-M09"))) == 1
 
 
+class TestListSchemaNamesItsPage:
+    """The ItemList on a ranking page gives that page as its URL and says what it ranks."""
+
+    @staticmethod
+    def _page(html):
+        import re
+        canonical = re.search(r'<link rel="canonical" href="([^"]+)"', html).group(1)
+        lists = [d for d in (json.loads(raw) for raw in re.findall(
+            r'<script type="application/ld\+json">(.*?)</script>', html, re.S))
+            if d.get("@type") == "ItemList"]
+        assert len(lists) == 1
+        return canonical, lists[0]
+
+    @staticmethod
+    def _pages(mock_scores):
+        mock_scores.return_value = [
+            _mock_score(1, "Alice", "alice", 85.0, 1, category="actor"),
+            _mock_score(2, "Bob", "bob", 70.0, 2, category="musician"),
+        ]
+        mock_scores.return_value[0].person.region = "uk"
+        mock_scores.return_value[1].person.region = "global"
+        return {
+            "home": build_ranking_page("2026-M09"),
+            "actors": generate_mod.build_category_page("2026-M09", "actor"),
+            "uk": generate_mod.build_region_page("2026-M09", "uk"),
+            "world": generate_mod.build_region_page("2026-M09", "global"),
+        }
+
+    @patch("site_build_generate.get_scores_for_week")
+    def test_url_is_the_canonical(self, mock_scores):
+        pages = {name: self._page(html) for name, html in self._pages(mock_scores).items()}
+        for name, (canonical, data) in pages.items():
+            assert data["url"] == canonical, name
+        assert pages["home"][0] == "https://fameindex.net/"
+        assert pages["actors"][0] == "https://fameindex.net/category/actor"
+        assert pages["uk"][0] == "https://fameindex.net/region/uk"
+
+    @patch("site_build_generate.get_scores_for_week")
+    def test_name_says_what_is_ranked(self, mock_scores):
+        lists = {name: self._page(html)[1] for name, html in self._pages(mock_scores).items()}
+        assert lists["home"]["name"] == "Fame Index — September 2026 League Table"
+        assert lists["home"]["numberOfItems"] == 2
+        assert lists["actors"]["name"] == "Fame Index — Most Famous Actors, September 2026"
+        assert lists["actors"]["description"] == "Most Famous Actors: the monthly fame league table for September 2026."
+        assert lists["actors"]["numberOfItems"] == 1
+        assert lists["uk"]["name"] == "Fame Index — Most Famous People in the UK, September 2026"
+        assert lists["world"]["name"] == "Fame Index — Most Famous People in the World, September 2026"
+
+    def test_period_page_is_the_default(self):
+        data = json.loads(ranking_schema([], "2026-M09").split(">", 1)[1].rsplit("<", 1)[0])
+        assert data["url"] == "https://fameindex.net/month/2026-M09"
+
+
 class TestComparePage:
     @patch("site_build_generate.get_all_scored_weeks")
     @patch("site_build_generate.get_scores_for_week")
